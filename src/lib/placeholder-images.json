@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "cinnamon-sticks",
+      "description": "A bundle of cinnamon sticks tied with a rope.",
+      "imageUrl": "https://images.unsplash.com/photo-1632644365325-3b4246e9b9b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjaW5uYW1vbiUyMHN0aWNrc3xlbnwwfHx8fDE3NjQ2Mzc5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cinnamon sticks"
+    },
+    {
+      "id": "turmeric-powder",
+      "description": "A spoonful of bright yellow turmeric powder.",
+      "imageUrl": "https://images.unsplash.com/photo-1667889244854-364252b3c14a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0dXJtZXJpYyUyMHBvd2RlcnxlbnwwfHx8fDE3NjQ2Mzc5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "turmeric powder"
+    },
+    {
+      "id": "star-anise",
+      "description": "Several star anise pods on a wooden surface.",
+      "imageUrl": "https://images.unsplash.com/photo-1609002275091-e7263b3d4205?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3RhciUyMGFuaXNlfGVufDB8fHx8MTc2NDYzNzk3Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "star anise"
+    },
+    {
+      "id": "cloves",
+      "description": "A small pile of dried cloves.",
+      "imageUrl": "https://images.unsplash.com/photo-1623307645550-40d76c6e22ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjbG92ZXMlMjBzcGljZXxlbnwwfHx8fDE3NjQ1MTI0NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cloves spice"
+    },
+    {
+      "id": "paprika-powder",
+      "description": "Rich red paprika powder in a bowl.",
+      "imageUrl": "https://images.unsplash.com/photo-1732759959335-31ca75ba423f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYXByaWthJTIwcG93ZGVyfGVufDB8fHx8MTc2NDYwMTAwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "paprika powder"
+    },
+    {
+      "id": "cardamom-pods",
+      "description": "Green cardamom pods on a dark background.",
+      "imageUrl": "https://images.unsplash.com/photo-1763558049571-a6d12a85472e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXJkYW1vbSUyMHBvZHN8ZW58MHx8fHwxNzY0NjAxMDA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cardamom pods"
+    },
+    {
+      "id": "black-peppercorns",
+      "description": "A close-up of black peppercorns.",
+      "imageUrl": "https://images.unsplash.com/photo-1649951806971-ad0e00408773?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHBlcHBlcmNvcm5zfGVufDB8fHx8MTc2NDYzNzk3Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "black peppercorns"
+    },
+    {
+      "id": "saffron-threads",
+      "description": "Delicate saffron threads in a small dish.",
+      "imageUrl": "https://images.unsplash.com/photo-1613549026666-73c9c9083c62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzYWZmcm9uJTIwdGhyZWFkc3xlbnwwfHx8fDE3NjQ2Mzc5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "saffron threads"
+    },
+    {
+      "id": "cumin-seeds",
+      "description": "A mound of cumin seeds.",
+      "imageUrl": "https://images.unsplash.com/photo-1701189975842-591ebd1e26a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjdW1pbiUyMHNlZWRzfGVufDB8fHx8MTc2NDYzNzk3Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cumin seeds"
+    },
+    {
+      "id": "ginger-root",
+      "description": "Fresh ginger root on a cutting board.",
+      "imageUrl": "https://images.unsplash.com/photo-1758738880933-b5fcb1ba0dcb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2luZ2VyJTIwcm9vdHxlbnwwfHx8fDE3NjQ1OTI2NDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ginger root"
+    }
+  ]
 }

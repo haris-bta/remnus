@@ -25,7 +25,7 @@ export default function AppHeader() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Icons.Logo className="h-6 w-6 text-primary" />
             <span className="hidden font-bold sm:inline-block font-headline">
-              SpiceSphere
+              Rempah Nusantara
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
@@ -53,7 +53,7 @@ export default function AppHeader() {
                 <Link href="/" className="mr-6 flex items-center space-x-2 mb-6">
                     <Icons.Logo className="h-6 w-6 text-primary" />
                     <span className="font-bold font-headline">
-                      SpiceSphere
+                      Rempah Nusantara
                     </span>
                 </Link>
                 <div className="flex flex-col space-y-3">

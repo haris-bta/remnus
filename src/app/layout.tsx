@@ -6,7 +6,7 @@ import { CartProvider } from '@/components/cart-provider';
 import AppHeader from '@/components/header';
 
 export const metadata: Metadata = {
-  title: 'SpiceSphere',
+  title: 'Rempah Nusantara',
   description: 'Pasar untuk rempah-rempah terbaik dari seluruh dunia.',
 };
 
@@ -28,7 +28,7 @@ export default function RootLayout({
           <main className="flex-grow">{children}</main>
           <footer className="bg-card border-t">
             <div className="container mx-auto py-6 text-center text-muted-foreground">
-              <p>&copy; {new Date().getFullYear()} SpiceSphere. Hak cipta dilindungi.</p>
+              <p>&copy; {new Date().getFullYear()} Rempah Nusantara. Hak cipta dilindungi.</p>
             </div>
           </footer>
         </CartProvider>

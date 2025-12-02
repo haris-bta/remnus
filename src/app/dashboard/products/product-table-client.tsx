@@ -37,6 +37,15 @@ type ProductTableClientProps = {
     categories: string[];
 };
 
+function formatRupiah(amount: number) {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
 export default function ProductTableClient({ products, categories }: ProductTableClientProps) {
     const [isDialogOpen, setIsDialogOpen] = React.useState(false);
     const [selectedProduct, setSelectedProduct] = React.useState<Product | null>(null);
@@ -57,13 +66,13 @@ export default function ProductTableClient({ products, categories }: ProductTabl
                 <CardHeader>
                     <div className="flex justify-between items-start">
                         <div>
-                            <CardTitle>Products</CardTitle>
+                            <CardTitle>Produk</CardTitle>
                             <CardDescription>
-                            A list of all spices you are selling.
+                            Daftar semua rempah yang Anda jual.
                             </CardDescription>
                         </div>
                         <Button onClick={handleAddNew}>
-                            <PlusCircle className="mr-2 h-4 w-4" /> Add Product
+                            <PlusCircle className="mr-2 h-4 w-4" /> Tambah Produk
                         </Button>
                     </div>
                 </CardHeader>
@@ -72,14 +81,14 @@ export default function ProductTableClient({ products, categories }: ProductTabl
                     <TableHeader>
                     <TableRow>
                         <TableHead className="hidden w-[100px] sm:table-cell">
-                        <span className="sr-only">Image</span>
+                        <span className="sr-only">Gambar</span>
                         </TableHead>
-                        <TableHead>Name</TableHead>
-                        <TableHead>Category</TableHead>
-                        <TableHead className="hidden md:table-cell">Stock</TableHead>
-                        <TableHead className="hidden md:table-cell">Price</TableHead>
+                        <TableHead>Nama</TableHead>
+                        <TableHead>Kategori</TableHead>
+                        <TableHead className="hidden md:table-cell">Stok</TableHead>
+                        <TableHead className="hidden md:table-cell">Harga</TableHead>
                         <TableHead>
-                        <span className="sr-only">Actions</span>
+                        <span className="sr-only">Aksi</span>
                         </TableHead>
                     </TableRow>
                     </TableHeader>
@@ -101,19 +110,19 @@ export default function ProductTableClient({ products, categories }: ProductTabl
                                     <Badge variant="outline">{product.category}</Badge>
                                 </TableCell>
                                 <TableCell className="hidden md:table-cell">{product.stock}</TableCell>
-                                <TableCell className="hidden md:table-cell">${product.price.toFixed(2)}</TableCell>
+                                <TableCell className="hidden md:table-cell">{formatRupiah(product.price)}</TableCell>
                                 <TableCell>
                                     <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                         <Button aria-haspopup="true" size="icon" variant="ghost">
                                         <MoreHorizontal className="h-4 w-4" />
-                                        <span className="sr-only">Toggle menu</span>
+                                        <span className="sr-only">Buka menu</span>
                                         </Button>
                                     </DropdownMenuTrigger>
                                     <DropdownMenuContent align="end">
-                                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                        <DropdownMenuItem onClick={() => handleEdit(product)}>Edit</DropdownMenuItem>
-                                        <DropdownMenuItem>Delete</DropdownMenuItem>
+                                        <DropdownMenuLabel>Aksi</DropdownMenuLabel>
+                                        <DropdownMenuItem onClick={() => handleEdit(product)}>Ubah</DropdownMenuItem>
+                                        <DropdownMenuItem>Hapus</DropdownMenuItem>
                                     </DropdownMenuContent>
                                     </DropdownMenu>
                                 </TableCell>

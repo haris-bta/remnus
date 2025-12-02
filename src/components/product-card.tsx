@@ -13,6 +13,16 @@ type ProductCardProps = {
   product: Product;
 };
 
+function formatRupiah(amount: number) {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+
 export default function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
 
@@ -42,11 +52,11 @@ export default function ProductCard({ product }: ProductCardProps) {
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between items-center">
         <p className="text-xl font-bold text-foreground">
-          ${product.price.toFixed(2)}
+          {formatRupiah(product.price)}
         </p>
         <Button onClick={() => addToCart(product, 1)}>
           <ShoppingBag className="mr-2 h-4 w-4" />
-          Add to Cart
+          Tambah
         </Button>
       </CardFooter>
     </Card>

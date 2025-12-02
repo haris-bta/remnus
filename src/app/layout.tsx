@@ -7,7 +7,7 @@ import AppHeader from '@/components/header';
 
 export const metadata: Metadata = {
   title: 'SpiceSphere',
-  description: 'A marketplace for the finest spices from around the world.',
+  description: 'Pasar untuk rempah-rempah terbaik dari seluruh dunia.',
 };
 
 export default function RootLayout({
@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="id" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -28,7 +28,7 @@ export default function RootLayout({
           <main className="flex-grow">{children}</main>
           <footer className="bg-card border-t">
             <div className="container mx-auto py-6 text-center text-muted-foreground">
-              <p>&copy; {new Date().getFullYear()} SpiceSphere. All rights reserved.</p>
+              <p>&copy; {new Date().getFullYear()} SpiceSphere. Hak cipta dilindungi.</p>
             </div>
           </footer>
         </CartProvider>

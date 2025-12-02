@@ -9,6 +9,16 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Trash2, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 
+function formatRupiah(amount: number) {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+
 export default function CartSheet() {
   const { cartItems, updateQuantity, removeFromCart, cartTotal, cartCount } = useCart();
 
@@ -17,10 +27,10 @@ export default function CartSheet() {
       <SheetHeader>
         <SheetTitle className="flex items-center gap-2">
           <ShoppingBag className="h-6 w-6" />
-          My Cart ({cartCount})
+          Keranjang Saya ({cartCount})
         </SheetTitle>
         <SheetDescription>
-            Items in your shopping cart.
+            Barang di keranjang belanja Anda.
         </SheetDescription>
       </SheetHeader>
       <div className="flex flex-col h-full">
@@ -41,7 +51,7 @@ export default function CartSheet() {
                     </div>
                     <div className="flex-grow">
                       <p className="font-semibold">{item.product.name}</p>
-                      <p className="text-sm text-muted-foreground">${item.product.price.toFixed(2)}</p>
+                      <p className="text-sm text-muted-foreground">{formatRupiah(item.product.price)}</p>
                       <div className="flex items-center gap-2 mt-2">
                         <Input
                           type="number"
@@ -59,7 +69,7 @@ export default function CartSheet() {
                         </Button>
                       </div>
                     </div>
-                    <p className="font-semibold">${(item.product.price * item.quantity).toFixed(2)}</p>
+                    <p className="font-semibold">{formatRupiah(item.product.price * item.quantity)}</p>
                   </div>
                 ))}
               </div>
@@ -68,10 +78,10 @@ export default function CartSheet() {
               <div className="w-full space-y-4">
                 <div className="flex justify-between font-bold text-lg">
                   <span>Subtotal</span>
-                  <span>${cartTotal.toFixed(2)}</span>
+                  <span>{formatRupiah(cartTotal)}</span>
                 </div>
                 <Button size="lg" className="w-full bg-accent hover:bg-accent/90">
-                  Proceed to Checkout
+                  Lanjut ke Checkout
                 </Button>
               </div>
             </SheetFooter>
@@ -79,11 +89,11 @@ export default function CartSheet() {
         ) : (
           <div className="flex flex-col items-center justify-center h-full text-center">
             <ShoppingBag className="h-20 w-20 text-muted-foreground mb-4" />
-            <h3 className="text-xl font-semibold">Your cart is empty</h3>
-            <p className="text-muted-foreground">Add some spices to get started!</p>
+            <h3 className="text-xl font-semibold">Keranjang Anda kosong</h3>
+            <p className="text-muted-foreground">Tambahkan beberapa rempah untuk memulai!</p>
             <SheetTrigger asChild>
                 <Button asChild className="mt-4">
-                    <Link href="/">Continue Shopping</Link>
+                    <Link href="/">Lanjutkan Belanja</Link>
                 </Button>
             </SheetTrigger>
           </div>

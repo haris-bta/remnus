@@ -10,10 +10,10 @@ export default function Home() {
       <header className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight text-foreground flex items-center justify-center gap-3">
           <Icons.Logo className="w-10 h-10 text-primary" />
-          Welcome to SpiceSphere
+          Selamat Datang di SpiceSphere
         </h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Explore a world of authentic flavors. The freshest, most aromatic spices delivered right to your door.
+          Jelajahi dunia rasa otentik. Rempah-rempah segar dan paling aromatik dikirim langsung ke pintu Anda.
         </p>
       </header>
       <ProductCatalog products={products} categories={categories} />

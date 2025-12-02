@@ -13,9 +13,9 @@ export default function AppHeader() {
   const { cartCount } = useCart();
 
   const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/dashboard', label: 'Dashboard' },
-    { href: '/orders', label: 'My Orders' },
+    { href: '/', label: 'Beranda' },
+    { href: '/dashboard', label: 'Dasbor' },
+    { href: '/orders', label: 'Pesanan Saya' },
   ];
 
   return (
@@ -46,7 +46,7 @@ export default function AppHeader() {
             <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className="md:hidden mr-2">
                     <Menu className="h-5 w-5" />
-                    <span className="sr-only">Toggle Menu</span>
+                    <span className="sr-only">Buka Menu</span>
                 </Button>
             </SheetTrigger>
             <SheetContent side="left" className="pr-0">
@@ -78,7 +78,7 @@ export default function AppHeader() {
                 <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input
                   type="search"
-                  placeholder="Search spices..."
+                  placeholder="Cari rempah..."
                   className="pl-8 sm:w-64"
                 />
               </div>
@@ -88,7 +88,7 @@ export default function AppHeader() {
             <Link href="/login">
               <Button variant="ghost" size="icon">
                 <User className="h-5 w-5" />
-                <span className="sr-only">Login</span>
+                <span className="sr-only">Masuk</span>
               </Button>
             </Link>
             <Sheet>
@@ -100,7 +100,7 @@ export default function AppHeader() {
                     </span>
                   )}
                   <ShoppingBag className="h-5 w-5" />
-                  <span className="sr-only">Shopping Cart</span>
+                  <span className="sr-only">Keranjang Belanja</span>
                 </Button>
               </SheetTrigger>
               <SheetContent>

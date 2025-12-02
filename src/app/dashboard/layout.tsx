@@ -35,7 +35,7 @@ export default function DashboardLayout({
               </Avatar>
               <div className="flex flex-col">
                 <span className="font-semibold text-sidebar-foreground">{user.name}</span>
-                <span className="text-xs text-muted-foreground">{user.role}</span>
+                <span className="text-xs text-muted-foreground">{user.role === 'seller' ? 'Penjual' : user.role}</span>
               </div>
             </div>
           </SidebarHeader>
@@ -45,7 +45,7 @@ export default function DashboardLayout({
                 <SidebarMenuButton asChild>
                   <Link href="/dashboard">
                     <LayoutDashboard />
-                    Dashboard
+                    Dasbor
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -53,7 +53,7 @@ export default function DashboardLayout({
                 <SidebarMenuButton asChild>
                   <Link href="/dashboard/products">
                     <Package />
-                    Products
+                    Produk
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -61,7 +61,7 @@ export default function DashboardLayout({
                 <SidebarMenuButton asChild>
                   <Link href="/dashboard/orders">
                     <ShoppingCart />
-                    Orders
+                    Pesanan
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

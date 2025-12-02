@@ -37,12 +37,12 @@ type ProductEditDialogProps = {
 };
 
 const formSchema = z.object({
-    name: z.string().min(1, 'Product name is required'),
-    category: z.string().min(1, 'Category is required'),
-    price: z.coerce.number().min(0.01, 'Price must be positive'),
-    stock: z.coerce.number().int().min(0, 'Stock cannot be negative'),
-    unit: z.string().min(1, 'Unit is required'),
-    keyFeatures: z.string().min(1, 'Key features are required to generate a description'),
+    name: z.string().min(1, 'Nama produk wajib diisi'),
+    category: z.string().min(1, 'Kategori wajib diisi'),
+    price: z.coerce.number().min(1, 'Harga harus positif'),
+    stock: z.coerce.number().int().min(0, 'Stok tidak boleh negatif'),
+    unit: z.string().min(1, 'Unit wajib diisi'),
+    keyFeatures: z.string().min(1, 'Fitur utama diperlukan untuk membuat deskripsi'),
     description: z.string(),
 });
 
@@ -57,7 +57,7 @@ function AISubmitButton() {
             ) : (
                 <Wand2 className="mr-2 h-4 w-4" />
             )}
-            Generate with AI
+            Buat dengan AI
         </Button>
     )
 }
@@ -93,7 +93,7 @@ export function ProductEditDialog({ isOpen, setIsOpen, product, categories }: Pr
     useEffect(() => {
         if (state.description) {
             form.setValue('description', state.description);
-            toast({ title: 'Success', description: 'AI description has been generated.' });
+            toast({ title: 'Sukses', description: 'Deskripsi AI telah dibuat.' });
         }
         if (state.message && state.errors) {
             toast({ variant: 'destructive', title: 'Error', description: state.message });
@@ -106,9 +106,9 @@ export function ProductEditDialog({ isOpen, setIsOpen, product, categories }: Pr
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogContent className="sm:max-w-[625px]">
                 <DialogHeader>
-                    <DialogTitle>{product ? 'Edit Product' : 'Add New Product'}</DialogTitle>
+                    <DialogTitle>{product ? 'Ubah Produk' : 'Tambah Produk Baru'}</DialogTitle>
                     <DialogDescription>
-                        {product ? 'Update the details of your product.' : 'Fill in the details for your new spice.'}
+                        {product ? 'Perbarui detail produk Anda.' : 'Isi detail untuk rempah baru Anda.'}
                     </DialogDescription>
                 </DialogHeader>
                 <form 
@@ -117,16 +117,16 @@ export function ProductEditDialog({ isOpen, setIsOpen, product, categories }: Pr
                     className="grid gap-4 py-4"
                 >
                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="name" className="text-right">Name</Label>
+                        <Label htmlFor="name" className="text-right">Nama</Label>
                         <Input id="name" name="name" className="col-span-3" {...form.register('name')} />
                     </div>
                     {form.formState.errors.name && <p className="text-sm text-destructive col-start-2 col-span-3">{form.formState.errors.name.message}</p>}
 
                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="category" className="text-right">Category</Label>
+                        <Label htmlFor="category" className="text-right">Kategori</Label>
                         <Select name="category" onValueChange={(value) => form.setValue('category', value)} defaultValue={form.getValues('category')}>
                             <SelectTrigger className="col-span-3">
-                                <SelectValue placeholder="Select a category" />
+                                <SelectValue placeholder="Pilih kategori" />
                             </SelectTrigger>
                             <SelectContent>
                                 {categories.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
@@ -135,24 +135,24 @@ export function ProductEditDialog({ isOpen, setIsOpen, product, categories }: Pr
                     </div>
 
                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="price" className="text-right">Price ($)</Label>
-                        <Input id="price" type="number" step="0.01" className="col-span-1" {...form.register('price')} />
-                        <Label htmlFor="stock" className="text-right">Stock</Label>
+                        <Label htmlFor="price" className="text-right">Harga (Rp)</Label>
+                        <Input id="price" type="number" step="1" className="col-span-1" {...form.register('price')} />
+                        <Label htmlFor="stock" className="text-right">Stok</Label>
                         <Input id="stock" type="number" className="col-span-1" {...form.register('stock')} />
                     </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="unit" className="text-right">Unit</Label>
-                        <Input id="unit" placeholder="e.g., 100g, 1kg" className="col-span-3" {...form.register('unit')} />
+                        <Input id="unit" placeholder="cth: 100g, 1kg" className="col-span-3" {...form.register('unit')} />
                     </div>
 
                     <div className="grid grid-cols-4 items-start gap-4">
-                        <Label htmlFor="keyFeatures" className="text-right pt-2">Key Features</Label>
-                        <Textarea id="keyFeatures" name="keyFeatures" placeholder="e.g., Organic, sun-dried, imported from Spain, high curcumin content..." className="col-span-3" {...form.register('keyFeatures')} />
+                        <Label htmlFor="keyFeatures" className="text-right pt-2">Fitur Utama</Label>
+                        <Textarea id="keyFeatures" name="keyFeatures" placeholder="cth: Organik, dijemur matahari, impor dari Spanyol, kandungan kurkumin tinggi..." className="col-span-3" {...form.register('keyFeatures')} />
                     </div>
                     {form.formState.errors.keyFeatures && <p className="text-sm text-destructive col-start-2 col-span-3">{form.formState.errors.keyFeatures.message}</p>}
 
                     <div className="grid grid-cols-4 items-start gap-4">
-                        <Label htmlFor="description" className="text-right pt-2">Description</Label>
+                        <Label htmlFor="description" className="text-right pt-2">Deskripsi</Label>
                         <div className="col-span-3 space-y-2">
                              <Textarea id="description" className="min-h-[120px]" {...form.register('description')} />
                              <AISubmitButton />
@@ -160,8 +160,8 @@ export function ProductEditDialog({ isOpen, setIsOpen, product, categories }: Pr
                     </div>
                 </form>
                 <DialogFooter>
-                    <Button variant="outline" onClick={() => setIsOpen(false)}>Cancel</Button>
-                    <Button type="button" onClick={() => formRef.current?.requestSubmit()}>Save changes</Button>
+                    <Button variant="outline" onClick={() => setIsOpen(false)}>Batal</Button>
+                    <Button type="button" onClick={() => formRef.current?.requestSubmit()}>Simpan perubahan</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

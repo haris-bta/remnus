@@ -44,8 +44,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return [...prevItems, { product, quantity }];
     });
     toast({
-      title: "Added to cart",
-      description: `${quantity} x ${product.name} has been added to your cart.`,
+      title: "Ditambahkan ke keranjang",
+      description: `${quantity} x ${product.name} telah ditambahkan ke keranjang Anda.`,
     });
   };
 

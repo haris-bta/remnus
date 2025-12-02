@@ -29,7 +29,7 @@ export default function ProductCatalog({ products, categories }: ProductCatalogP
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="Search for your favorite spice..."
+            placeholder="Cari rempah favorit Anda..."
             className="pl-10 h-12 text-lg"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -37,10 +37,10 @@ export default function ProductCatalog({ products, categories }: ProductCatalogP
         </div>
         <Select value={selectedCategory} onValueChange={setSelectedCategory}>
           <SelectTrigger className="w-full md:w-[200px] h-12 text-lg">
-            <SelectValue placeholder="Filter by category" />
+            <SelectValue placeholder="Saring berdasarkan kategori" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Categories</SelectItem>
+            <SelectItem value="all">Semua Kategori</SelectItem>
             {categories.map(category => (
               <SelectItem key={category} value={category}>
                 {category}
@@ -58,7 +58,7 @@ export default function ProductCatalog({ products, categories }: ProductCatalogP
         </div>
       ) : (
         <div className="text-center py-16">
-          <p className="text-xl text-muted-foreground">No products found matching your criteria.</p>
+          <p className="text-xl text-muted-foreground">Tidak ada produk yang cocok dengan kriteria Anda.</p>
         </div>
       )}
     </section>

@@ -11,8 +11,8 @@ export default function DashboardProductsPage() {
     <div>
         <div className="flex items-center justify-between mb-6">
             <div>
-                <h1 className="text-3xl font-bold font-headline">My Products</h1>
-                <p className="text-muted-foreground">Manage your spice inventory.</p>
+                <h1 className="text-3xl font-bold font-headline">Produk Saya</h1>
+                <p className="text-muted-foreground">Kelola inventaris rempah Anda.</p>
             </div>
             {/* The button to trigger the dialog is inside the client component */}
         </div>

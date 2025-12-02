@@ -5,7 +5,7 @@ export type Product = {
   price: number;
   unit: string;
   stock: number;
-  category: 'Sweet' | 'Savory' | 'Hot' | 'Aromatic' | 'Herbal';
+  category: 'Manis' | 'Gurih' | 'Pedas' | 'Aromatik' | 'Herbal';
   images: string[];
   sellerId: string;
   createdAt: string;

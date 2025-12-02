@@ -12,6 +12,15 @@ import { ShoppingBag, Minus, Plus } from 'lucide-react';
 import { useCart } from '@/hooks/use-cart';
 import ProductCard from '@/components/product-card';
 
+function formatRupiah(amount: number) {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
@@ -52,7 +61,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
         <div className="space-y-6">
           <Badge variant="secondary">{product.category}</Badge>
           <h1 className="text-4xl font-bold font-headline">{product.name}</h1>
-          <p className="text-3xl font-bold text-primary">${product.price.toFixed(2)}</p>
+          <p className="text-3xl font-bold text-primary">{formatRupiah(product.price)}</p>
           <p className="text-muted-foreground text-lg leading-relaxed">{product.description}</p>
           
           <div className="flex items-center gap-4">
@@ -72,19 +81,19 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
             </div>
             <Button size="lg" onClick={handleAddToCart} className="flex-grow">
               <ShoppingBag className="mr-2 h-5 w-5" />
-              Add to Cart
+              Tambah ke Keranjang
             </Button>
           </div>
 
           <div className="text-sm text-muted-foreground">
-            {product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}
+            {product.stock > 0 ? `${product.stock} tersedia` : 'Stok habis'}
           </div>
         </div>
       </div>
 
       {relatedProducts.length > 0 && (
         <div className="mt-24">
-            <h2 className="text-3xl font-bold font-headline mb-8 text-center">Related Spices</h2>
+            <h2 className="text-3xl font-bold font-headline mb-8 text-center">Rempah Terkait</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 {relatedProducts.map(p => <ProductCard key={p.id} product={p}/>)}
             </div>

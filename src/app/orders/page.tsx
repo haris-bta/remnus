@@ -15,36 +15,51 @@ import {
 } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
 
+function formatRupiah(amount: number) {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
 const orders = [
     {
         id: "ORD001",
         date: "2023-10-28",
         status: "shipped",
-        total: 45.98,
+        total: 718189,
         items: "Ceylon Cinnamon, Alleppey Turmeric",
     },
     {
         id: "ORD002",
         date: "2023-10-25",
         status: "done",
-        total: 12.99,
+        total: 202864,
         items: "Green Cardamom Pods",
     },
     {
         id: "ORD003",
         date: "2023-10-22",
         status: "done",
-        total: 19.99,
+        total: 312214,
         items: "Kashmiri Saffron Threads",
     },
      {
         id: "ORD004",
         date: "2023-11-01",
         status: "pending",
-        total: 23.97,
+        total: 374358,
         items: "Smoked Paprika, Tellicherry Peppercorns, Hand-Picked Cloves",
     },
 ]
+
+const statusMap: { [key: string]: string } = {
+  shipped: "Dikirim",
+  done: "Selesai",
+  pending: "Menunggu",
+};
 
 export default function OrdersPage() {
     const getStatusVariant = (status: string) => {
@@ -63,17 +78,17 @@ export default function OrdersPage() {
     <div className="container mx-auto px-4 py-8">
       <Card>
         <CardHeader>
-          <CardTitle>My Orders</CardTitle>
-          <CardDescription>A list of your past and current orders.</CardDescription>
+          <CardTitle>Pesanan Saya</CardTitle>
+          <CardDescription>Daftar pesanan Anda yang lalu dan saat ini.</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Order ID</TableHead>
-                <TableHead>Date</TableHead>
+                <TableHead>ID Pesanan</TableHead>
+                <TableHead>Tanggal</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Items</TableHead>
+                <TableHead>Barang</TableHead>
                 <TableHead className="text-right">Total</TableHead>
               </TableRow>
             </TableHeader>
@@ -83,10 +98,10 @@ export default function OrdersPage() {
                   <TableCell className="font-medium">{order.id}</TableCell>
                   <TableCell>{order.date}</TableCell>
                   <TableCell>
-                    <Badge variant={getStatusVariant(order.status) as any} className="capitalize">{order.status}</Badge>
+                    <Badge variant={getStatusVariant(order.status) as any} className="capitalize">{statusMap[order.status]}</Badge>
                   </TableCell>
                   <TableCell className="max-w-[300px] truncate">{order.items}</TableCell>
-                  <TableCell className="text-right">${order.total.toFixed(2)}</TableCell>
+                  <TableCell className="text-right">{formatRupiah(order.total)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

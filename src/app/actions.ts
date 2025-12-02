@@ -4,7 +4,7 @@ import { generateProductDescription } from "@/ai/flows/generate-product-descript
 import { z } from "zod";
 
 const GenerateDescriptionSchema = z.object({
-  productName: z.string().min(2, { message: "Product name must be at least 2 characters." }),
+  productName: z.string().min(2, { message: "Nama produk minimal 2 karakter." }),
   productCategory: z.string(),
   keyFeatures: z.string(),
 });
@@ -33,7 +33,7 @@ export async function generateDescriptionAction(
   if (!validatedFields.success) {
     return {
       errors: validatedFields.error.flatten().fieldErrors,
-      message: "Missing Fields. Failed to Generate Description.",
+      message: "Data Kurang. Gagal Membuat Deskripsi.",
     };
   }
 
@@ -45,9 +45,9 @@ export async function generateDescriptionAction(
       productCategory,
       keyFeatures,
     });
-    return { description: result.description, message: "Description generated successfully." };
+    return { description: result.description, message: "Deskripsi berhasil dibuat." };
   } catch (error) {
     console.error(error);
-    return { message: "An error occurred while generating the description." };
+    return { message: "Terjadi kesalahan saat membuat deskripsi." };
   }
 }
